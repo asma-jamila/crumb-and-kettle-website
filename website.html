@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crumb &amp; Kettle – Café and Bakery</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6E3CC; --ink:#3B2013; --muted:#7A5238; --accent:#B8441B;
+  --caramel:#E2813B; --peach:#F9CFA0; --tan:#EBC8A6; --honey:#FFD98A; --toast:#DDAE7C;
+  --choc:#4A2A18; --line:#DDB88F;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "DM Sans",Arial,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;line-height:1.1}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem}
+h3{font-size:1.4rem;margin-bottom:.6rem;color:var(--accent)}
+.wrap{max-width:1050px;margin:0 auto;padding:0 1.25rem}
+section{padding:4rem 0}
+
+/* Navigation */
+.topbar{position:sticky;top:0;z-index:10;background:var(--choc)}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;padding-top:.8rem;padding-bottom:.8rem}
+.logo{font:800 1.4rem Fraunces,Georgia,serif;color:var(--honey);text-decoration:none}
+nav a{color:var(--bg);text-decoration:none;font-weight:500;padding:.4rem .8rem;border-radius:999px}
+nav a:hover{background:var(--caramel);color:var(--ink)}
+
+/* Buttons */
+.btn{display:inline-block;background:var(--caramel);color:var(--ink);padding:.85rem 1.5rem;border-radius:999px;font:700 1rem "DM Sans",Arial,sans-serif;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:var(--honey)}
+.btn.ghost{background:transparent;border:2px solid var(--accent);margin-left:.4rem}
+
+/* Picture tiles (emoji images) */
+.tile{display:flex;align-items:center;justify-content:center;font-size:4.5rem;border-radius:1.5rem;aspect-ratio:1;line-height:1}
+.c1{background:var(--peach)} .c2{background:var(--honey)} .c3{background:var(--toast)} .c4{background:var(--tan)}
+
+/* Hero */
+.hero .wrap{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5.2rem);font-weight:800;letter-spacing:-.03em;color:var(--choc)}
+.hero p{color:var(--muted);font-size:1.2rem;max-width:34ch;margin:1.2rem 0 2rem}
+.collage{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.collage .tile{font-size:5rem}
+
+/* Cards */
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.card{border-radius:1.5rem;padding:1.25rem 1.25rem 1.6rem}
+.card .tile{aspect-ratio:4/3;margin-bottom:1rem;background:#ffffff80}
+.card p{margin:.3rem 0 0;color:var(--muted)}
+.price{font-weight:700;color:var(--ink)!important;margin-top:.8rem!important}
+.alt{background:var(--tan)}
+.lede{color:var(--muted);font-size:1.15rem;max-width:56ch;margin:-.3rem 0 2rem}
+
+/* Menu */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.item{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:baseline;margin-bottom:1.1rem}
+.item i{border-bottom:2px dotted var(--muted);height:.7em;opacity:.5}
+.item span{font-weight:700;color:var(--accent)}
+.item p{grid-column:1/-1;margin:-.2rem 0 0;color:var(--muted);font-size:.95rem}
+
+/* Events & contact */
+.event{display:grid;grid-template-columns:5.5rem 1fr auto;gap:1.25rem;align-items:center;padding:1.2rem 0;border-bottom:1px solid var(--line)}
+.event .date{font:800 1.3rem/1.1 Fraunces,Georgia,serif;color:var(--accent)}
+.event p{margin:.2rem 0 0;color:var(--muted)}
+.hours{width:100%;border-collapse:collapse}
+.hours td{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-weight:700}
+address{font-style:normal;margin-bottom:1rem}
+.note{background:var(--honey);padding:1rem 1.25rem;border-radius:1rem;font-weight:500}
+label{display:block;font-weight:700;margin:1rem 0 .3rem}
+input,textarea,select{width:100%;font:inherit;padding:.75rem .9rem;border-radius:.9rem;border:2px solid var(--line);background:#FFF8EE;color:var(--ink)}
+textarea{min-height:8rem}
+
+footer{background:var(--choc);color:var(--bg);text-align:center;padding:2rem 0}
+
+@media (max-width:760px){
+  .hero .wrap,.cols,.three{grid-template-columns:1fr}
+  .event{grid-template-columns:1fr}
+  .btn.ghost{margin:.5rem 0 0}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#home">Crumb &amp; Kettle</a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#cakes">Cakes</a>
+      <a href="#about">About</a>
+      <a href="#events">Events</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</div>
+
+<!-- HOME -->
+<section class="hero" id="home">
+  <div class="wrap">
+    <div>
+      <h1>Bread by six. Coffee all day.</h1>
+      <p>We bake sourdough, croissants and cardamom buns before sunrise, and pour coffee until we sell out of cake.</p>
+      <a class="btn" href="#menu">See the menu</a>
+      <a class="btn ghost" href="#contact">Find us</a>
+    </div>
+    <div class="collage">
+      <div class="tile c1">🥐</div>
+      <div class="tile c2">☕</div>
+      <div class="tile c3">🍞</div>
+      <div class="tile c4">🍰</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="alt">
+  <div class="wrap">
+    <h2>Why people queue</h2>
+    <div class="three">
+      <div class="card c1"><div class="tile">🍞</div><h3>Slow dough</h3><p>Our sourdough ferments for 24 hours. That’s where the flavour and the crackle come from.</p></div>
+      <div class="card c2"><div class="tile">🥐</div><h3>Real butter</h3><p>Every croissant is laminated by hand with real butter. No shortcuts.</p></div>
+      <div class="card c3"><div class="tile">☕</div><h3>Fresh roast</h3><p>We roast our coffee beans weekly, so every cup tastes bright.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="wrap">
+    <h2>Menu</h2>
+    <p class="lede">Everything is made in-house. Bread and pastries are limited each day, so come early for the best choice.</p>
+    <div class="cols">
+      <div>
+        <h3>🥐 From the oven</h3>
+        <div class="item"><b>Country sourdough</b><i></i><span>Rs 650</span><p>Slow-fermented for 24 hours, with a crackly crust.</p></div>
+        <div class="item"><b>Butter croissant</b><i></i><span>Rs 380</span><p>Laminated by hand, 27 layers.</p></div>
+        <div class="item"><b>Cardamom bun</b><i></i><span>Rs 320</span><p>Soft, sticky and lightly spiced.</p></div>
+        <div class="item"><b>Chocolate chunk cookie</b><i></i><span>Rs 250</span><p>Dark chocolate and sea salt.</p></div>
+        <div class="item"><b>Lemon olive oil cake</b><i></i><span>Rs 450</span><p>By the slice, with a tart glaze.</p></div>
+      </div>
+      <div>
+        <h3>☕ From the kettle</h3>
+        <div class="item"><b>Espresso</b><i></i><span>Rs 300</span><p>Single origin, medium roast.</p></div>
+        <div class="item"><b>Flat white</b><i></i><span>Rs 420</span><p>Double shot with silky steamed milk.</p></div>
+        <div class="item"><b>Kashmiri chai</b><i></i><span>Rs 380</span><p>Pink tea with almonds and pistachio.</p></div>
+        <div class="item"><b>Iced cold brew</b><i></i><span>Rs 450</span><p>Steeped for 16 hours.</p></div>
+        <div class="item"><b>Hot chocolate</b><i></i><span>Rs 400</span><p>Made with real melted chocolate.</p></div>
+      </div>
+    </div>
+    <h3 style="margin-top:2.5rem">🍳 Breakfast and lunch</h3>
+    <div class="cols">
+      <div>
+        <div class="item"><b>Eggs on toast</b><i></i><span>Rs 750</span><p>Two eggs, any style, on sourdough.</p></div>
+        <div class="item"><b>Avocado toast</b><i></i><span>Rs 850</span><p>Lemon, chilli flakes and a soft egg.</p></div>
+      </div>
+      <div>
+        <div class="item"><b>Chicken sandwich</b><i></i><span>Rs 950</span><p>Roast chicken, pickles and herb mayo.</p></div>
+        <div class="item"><b>Soup of the day</b><i></i><span>Rs 600</span><p>Served with a slice of bread.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAKES -->
+<section class="alt" id="cakes">
+  <div class="wrap">
+    <h2>Cakes and orders</h2>
+    <p class="lede">Made to order for birthdays, weddings and office treats. Please order at least 48 hours ahead.</p>
+    <div class="three">
+      <div class="card c1"><div class="tile">🎂</div><h3>Birthday cakes</h3><p>Vanilla, chocolate or lemon sponge, with buttercream and your message.</p><p class="price">From Rs 3,500</p></div>
+      <div class="card c2"><div class="tile">🍪</div><h3>Dessert boxes</h3><p>Twelve assorted cookies, brownies and mini tarts, boxed and ready to share.</p><p class="price">From Rs 2,800</p></div>
+      <div class="card c3"><div class="tile">💍</div><h3>Wedding cakes</h3><p>Tiered cakes designed with you. Book a tasting at least four weeks before.</p><p class="price">Quote on request</p></div>
+    </div>
+    <p style="margin-top:2rem"><a class="btn" href="#contact">Place an order</a></p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <h2>Our story</h2>
+    <div class="cols">
+      <div>
+        <p>Crumb &amp; Kettle started in 2019 with one oven, one grinder and a very early alarm clock. We wanted a place where the bread was still warm when you picked it up.</p>
+        <p>Today a small team of bakers and baristas runs the shop. We still start at 4 am, and we still bake everything in-house.</p>
+      </div>
+      <div>
+        <h3>What we care about</h3>
+        <div class="item"><b>🌾 Local flour</b><i></i><span></span><p>We buy from mills within 200 km.</p></div>
+        <div class="item"><b>🤝 Fair pay</b><i></i><span></span><p>Our team earns above the living wage.</p></div>
+        <div class="item"><b>♻️ Less waste</b><i></i><span></span><p>Day-old bread becomes toast, croutons and bread pudding.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVENTS -->
+<section class="alt" id="events">
+  <div class="wrap">
+    <h2>Events and workshops</h2>
+    <p class="lede">Learn to bake with us or just come for a good evening. Spots are limited, so book early.</p>
+    <div class="event"><div class="date">Sat<br>19 Dec</div><div><b>Sourdough for beginners</b><p>Mix, shape and bake your own loaf. 10 am – 1 pm.</p></div><a class="btn" href="#contact">Book</a></div>
+    <div class="event"><div class="date">Fri<br>25 Dec</div><div><b>Winter chai evening</b><p>Live acoustic music and five kinds of chai. 6 – 9 pm.</p></div><a class="btn" href="#contact">Book</a></div>
+    <div class="event"><div class="date">Sat<br>9 Jan</div><div><b>Croissant masterclass</b><p>Learn lamination from our head baker. 9 am – 1 pm.</p></div><a class="btn" href="#contact">Book</a></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact and hours</h2>
+    <div class="cols">
+      <div>
+        <address>12 Bakery Lane, F-7 Markaz<br>Islamabad<br>hello@crumbandkettle.example<br>051 000 0000</address>
+        <table class="hours">
+          <tr><td>Monday – Friday</td><td>6:30 am – 9 pm</td></tr>
+          <tr><td>Saturday</td><td>7 am – 10 pm</td></tr>
+          <tr><td>Sunday</td><td>8 am – 6 pm</td></tr>
+        </table>
+        <p class="note" style="margin-top:1.5rem">Bread sells out by noon on weekends, so come early.</p>
+      </div>
+      <div>
+        <h3>Send an enquiry</h3>
+        <form action="mailto:hello@crumbandkettle.example" method="post" enctype="text/plain">
+          <label for="n">Your name</label><input id="n" name="name" required>
+          <label for="t">What is it about?</label>
+          <select id="t" name="topic"><option>Cake order</option><option>Workshop booking</option><option>Something else</option></select>
+          <label for="m">Message</label><textarea id="m" name="message" required></textarea>
+          <p><button class="btn" type="submit">Send enquiry</button></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">© 2026 Crumb &amp; Kettle. Baked fresh every morning.</div>
+</footer>
+
+</body>
+</html>
